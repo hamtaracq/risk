@@ -85,7 +85,7 @@ const COL={btc:'#ff8fa3',eth:'#c9a6e8',gold:'#e8c66a',spx:'#7fc4e0'},DTAX=.10,DE
 /* prices.json is written twice a day by tools/update.mjs. If it does not load, the prices the model was released with are used, and the page says how old they are. */
 let days_=[{"d": "2026-12-21", "btc": 45080.55, "eth": 1487.56, "gold": 3610.1, "fx": 357.7, "vix": 17}];
 const good=p=>p&&/^\d{4}-\d\d-\d\d$/.test(p.d)&&[['btc',1e3,1e7],['eth',10,1e6],['gold',200,1e5],['fx',100,5000]].every(([k,a,b])=>typeof p[k]==='number'&&p[k]>=a&&p[k]<=b)&&(p.vix==null||typeof p.vix==='number'&&p.vix>=5&&p.vix<=200);
-function solve(){const l=days_[days_.length-1],q={d:l.d,btc:l.btc,eth:l.eth,gold:l.gold,fx:l.fx,vix:l.vix??null,id:JSON.stringify(days_),age:days(l.d,new Date().toLocaleDateString('en-CA'))},P=days_.filter(p=>p.d>B.r2End),sg=sigmas(B,P,q.vix);return{q,sg,P,F:shocks(B,sg.v)}}
+function solve(){const l=days_[days_.length-1],q={d:l.d,btc:l.btc,eth:l.eth,gold:l.gold,fx:l.fx,vix:l.vix??null,id:JSON.stringify(days_),age:days(l.d,new Date().toLocaleDateString('en-CA')),vixAge:l.vix==null?99:days(l.vix_d||l.d,new Date().toLocaleDateString('en-CA'))},P=days_.filter(p=>p.d>B.r2End),sg=sigmas(B,P,q.vix);return{q,sg,P,F:shocks(B,sg.v)}}
 
 /* ---------- the simple view: one amount in, answer and charts out ----------
    Every number comes from the same functions as the detailed view. Losses scale with the amount, so each mix is measured once for 1 dram. */
@@ -108,7 +108,7 @@ function quick(){const U=qUnits(),Y=qYear(U),A=Q.a,L=A*Q.lim/100,dp=Q.r/100*(1-D
  $('mLn').textContent=`Սա ${qm(L)} է։ Ընտրիր թիվ, որի կորուստը կյանքդ չի փոխի։`;$('mS').value=Math.round(s*100);$('mS').setAttribute('aria-valuetext',qm(R));$('mSv').textContent=`${qm(R)} · ${pc(s)}`;$('mSr').hidden=Q.sh===null;
  const st=V>L*1.0005?'bad':V>L*.8505?'near':'ok';$('mSt').className='qs '+st;$('mSt').textContent=!A?'':{bad:'✕ Սահմանից դուրս',near:'! Մոտ է սահմանին',ok:'✓ Սահմանի մեջ'}[st];
  $('mH').textContent=!A?'Գրիր քո գումարը':!R?'Ամբողջը ավանդում':st==='bad'?`Վատ ամսում կարող ես կորցնել ${qm(V)}, սահմանդ ${qm(L)} է`:`${qm(R)}՝ ${nm}, ${qm(A-R)}՝ ավանդ`;
- $('mW').textContent=q.age>4?`Գները ${q.age} օրվա են։ Այս արդյունքով որոշում մի կայացրու, մինչև թարմանան։`:'';$('mW').hidden=q.age<=4;
+ $('mW').textContent=q.age>4?`Գները ${q.age} օրվա են։ Այս արդյունքով որոշում մի կայացրու, մինչև թարմանան։`:q.vixAge>7?`S&P 500-ի տատանողականության տվյալը ${q.vixAge} օրվա է, դրա ռիսկը կարող է թերագնահատված լինել։`:'';$('mW').hidden=!$('mW').textContent;
  $('mP').textContent=`Գները՝ ${q.d} · BTC $${nf(q.btc)} · ETH $${nf(q.eth)} · ոսկի $${nf(q.gold)} · 1 $ = ${nf(q.fx,1)} ֏`;
  $('mK').innerHTML=[[qm(-V),'վատ ամիս',`սահմանդ՝ ${qm(L)}`],[(end(0,s,y.p50)>0?'+':'')+qm(end(0,s,y.p50)),'1 տարի հետո, մեջտեղի արդյունք',`միայն ավանդը՝ +${qm(A*dp)}`],[R?pc(y.beat):'—','ավանդին հաղթելու հավանականություն',R?`100 տարբերակից ${Math.round(y.beat*100)}-ում`:'']].map(([b,t,n])=>`<div><b>${esc(b)}</b><span>${esc(t)}</span><small>${esc(n)}</small></div>`).join('');
  const parts=[...A4.map((a,j)=>[NM[a],s*M.w[j],COL[a]]),['Ավանդ',1-s,'#8f7aa8']].filter(x=>x[1]>.0005);

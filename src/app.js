@@ -9,7 +9,7 @@ const COL={btc:'#ff8fa3',eth:'#c9a6e8',gold:'#e8c66a',spx:'#7fc4e0'},DTAX=.10,DE
 /* prices.json is written twice a day by tools/update.mjs. If it does not load, the prices the model was released with are used, and the page says how old they are. */
 let days_=[__SNAPSHOT__];
 const good=p=>p&&/^\d{4}-\d\d-\d\d$/.test(p.d)&&[['btc',1e3,1e7],['eth',10,1e6],['gold',200,1e5],['fx',100,5000]].every(([k,a,b])=>typeof p[k]==='number'&&p[k]>=a&&p[k]<=b)&&(p.vix==null||typeof p.vix==='number'&&p.vix>=5&&p.vix<=200);
-function solve(){const l=days_[days_.length-1],q={d:l.d,btc:l.btc,eth:l.eth,gold:l.gold,fx:l.fx,vix:l.vix??null,id:JSON.stringify(days_),age:days(l.d,new Date().toLocaleDateString('en-CA'))},P=days_.filter(p=>p.d>B.r2End),sg=sigmas(B,P,q.vix);return{q,sg,P,F:shocks(B,sg.v)}}
+function solve(){const l=days_[days_.length-1],q={d:l.d,btc:l.btc,eth:l.eth,gold:l.gold,fx:l.fx,vix:l.vix??null,id:JSON.stringify(days_),age:days(l.d,new Date().toLocaleDateString('en-CA')),vixAge:l.vix==null?99:days(l.vix_d||l.d,new Date().toLocaleDateString('en-CA'))},P=days_.filter(p=>p.d>B.r2End),sg=sigmas(B,P,q.vix);return{q,sg,P,F:shocks(B,sg.v)}}
 
 /*__QUICK__*/
 
