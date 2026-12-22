@@ -1,0 +1,7 @@
+{
+  "name": "risk-limit-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test test/*.test.js", "prices": "node tools/update.mjs" }
+}
