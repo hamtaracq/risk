@@ -41,3 +41,4 @@ html:not([data-ready]) .qo>*+*{visibility:hidden}
 .top{align-items:center}:lang(zh-Hans) body{font-family:"Noto Sans Armenian","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
 nav.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:10px 16px 0;max-width:1240px;margin:auto}nav.tabs a{color:var(--mut);text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;min-height:44px}nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--rose);font-weight:600}
 @media(max-width:480px){nav.tabs{gap:0}nav.tabs a{padding:10px 8px;font-size:14px}}
+@media(max-width:560px){.top span{display:none}.top b{width:100%}#lang{margin-left:0}}
