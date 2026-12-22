@@ -22,7 +22,7 @@ let qL='hy';
 const LG=Object.keys(QT),HOME={hy:'AMD',ru:'RUB',en:'USD',zh:'CNY'},param=k=>new URLSearchParams(location.search).get(k),mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null};
 const lang0=[param('lang'),mem('risk-lang'),...(navigator.languages||[]).map(x=>x.slice(0,2))].find(x=>LG.includes(x))||'hy';let own=[param('cur')?.toUpperCase(),mem('risk-cur')].find(x=>Object.hasOwn(QC,x||''))||null;
 function speak(l){qL=l;document.documentElement.lang=l==='zh'?'zh-Hans':l;document.title=tx('title');for(const e of document.querySelectorAll('[data-t]'))e.textContent=tx(e.dataset.t);$('lang').value=l;$('lang').setAttribute('aria-label',tx('lang'));$('cur').setAttribute('aria-label',tx('cur'));money(own||HOME[l])}
-function money(k){if(k!==qK){qK=k;qLoad()}$('cur').value=k;$('depN').textContent=tx('d'+k);$('lawN').textContent=tx('w'+k)}
+function money(k){if(k!==qK){qK=k;qLoad()}$('cur').value=k;$('depN').textContent=tx('d'+k);$('lawN').textContent=tx('w'+k);for(const[i,h]of[['t2',''],['t3','#simulator']])$(i).href=`details.html?lang=${qL}&cur=${k}${h}`}
 const link=(k,v)=>{const u=new URL(location.href);u.searchParams.set(k,v);history.replaceState(null,'',u)};
 $('lang').onchange=e=>{speak(e.target.value);mem('risk-lang',qL);link('lang',qL);quick()};$('cur').onchange=e=>{own=e.target.value;mem('risk-cur',own);money(own);link('cur',own);quick()};
 speak(lang0);
