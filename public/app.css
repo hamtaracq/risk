@@ -37,5 +37,5 @@ label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
 .foot{border-top:1px solid var(--line);max-width:1240px;margin:auto;padding:20px 16px 48px}.foot details{border-bottom:1px solid var(--line)}.foot summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600}.foot p{margin:0 0 14px;font-size:15px}
 summary:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 html:not([data-ready]) .qo>*+*{visibility:hidden}
-#lang{font:14px inherit;font-family:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 14px;margin-left:auto}#lang:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+#lang,#cur{font:14px inherit;font-family:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 14px;}#lang{margin-left:auto}#lang:focus-visible,#cur:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 .top{align-items:center}:lang(zh-Hans) body{font-family:"Noto Sans Armenian","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}

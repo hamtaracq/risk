@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Որքա՞նը դնել ռիսկով</title>
-<meta name="description" content="Գրիր գումարդ դրամով և տես՝ որքանը կարելի է դնել S&amp;P 500-ի, ոսկու, BTC-ի կամ ETH-ի մեջ, որքան կարող ես կորցնել վատ ամսում և արդյոք ավանդը ավելի լավ չէ։ Անվճար, առանց գրանցման։">
+<meta name="description" content="Գրիր գումարդ և տես՝ որքանը կարելի է դնել S&amp;P 500-ի, ոսկու, BTC-ի կամ ETH-ի մեջ, որքան կարող ես կորցնել վատ ամսում և արդյոք ավանդը ավելի լավ չէ։ Անվճար, առանց գրանցման։">
 <meta property="og:title" content="Որքա՞նը դնել ռիսկով">
 <meta property="og:description" content="Գրիր գումարդ, տես վատ ամսվա կորուստը և համեմատիր ավանդի հետ։ Անվճար, առանց գրանցման։">
 <meta property="og:type" content="website"><meta property="og:locale" content="hy_AM">
@@ -15,10 +15,10 @@
 <script src="app.js" defer></script>
 </head>
 <body>
-<header class="top"><b data-t="title">Որքա՞նը դնել ռիսկով</b><span data-t="local">Գումարդ մնում է քո բրաուզերում</span><select id="lang" aria-label="Լեզու"><option value="hy" lang="hy">Հայերեն</option><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option><option value="zh" lang="zh-Hans">中文</option></select></header>
+<header class="top"><b data-t="title">Որքա՞նը դնել ռիսկով</b><span data-t="local">Գումարդ մնում է քո բրաուզերում</span><select id="lang" aria-label="Լեզու"><option value="hy" lang="hy">Հայերեն</option><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option><option value="zh" lang="zh-Hans">中文</option></select><select id="cur" aria-label="Արժույթ"><option value="AMD">֏ AMD</option><option value="USD">$ USD</option><option value="RUB">₽ RUB</option><option value="CNY">¥ CNY</option></select></header>
 <main id="vQ" tabindex="-1">
 <div class="qi">
-<label for="mA"><span data-t="amount">Իմ գումարը</span><span class="qa"><input id="mA" inputmode="numeric" autocomplete="off" maxlength="20"><b aria-hidden="true">֏</b></span><small id="mE" data-t="example">Սա օրինակ է, գրիր քո գումարը։</small></label>
+<label for="mA"><span data-t="amount">Իմ գումարը</span><span class="qa"><input id="mA" inputmode="numeric" autocomplete="off" maxlength="20"><b aria-hidden="true" id="mC">֏</b></span><small id="mE" data-t="example">Սա օրինակ է, գրիր քո գումարը։</small></label>
 <div class="f"><span id="mLt" data-t="lose">Մեկ ամսում կարող եմ կորցնել</span><div class="row" id="mL" role="group" aria-labelledby="mLt"></div><small id="mLn"></small></div>
 <div class="f"><span id="mMt" data-t="where">Ինչում</span><div class="row" id="mM" role="group" aria-labelledby="mMt"></div></div>
 <details id="mD"><summary data-t="more">Լրացուցիչ կարգավորումներ</summary><div class="qi">
@@ -36,14 +36,16 @@
 <div class="qk"><span><i style="width:24px;height:8px;border-radius:4px;background:var(--dusk)"></i><span data-t="l1">20 դեպքից 18-ն այստեղ է</span></span><span><i style="width:4px;height:14px;background:#fff;border-radius:2px"></i><span data-t="l2">մեջտեղի արդյունք</span></span><span><i style="height:14px;border-left:2px dashed var(--up)"></i><span data-t="l3">միայն ավանդ</span></span><span><i style="height:14px;border-left:1px solid var(--mut)"></i><span data-t="l4">զրո</span></span></div></div>
 <div class="q2"><div><h2 data-t="badt">Եթե ժամանակը վատ լինի</h2><p class="note" data-t="badn">20 դեպքից 1-ում կորուստն ավելի մեծ է։ Գծիկը քո ամսական սահմանն է։</p><div id="mZ"></div></div>
 <div><h2 data-t="worst">Ամենավատ իրական շրջանները</h2><p class="note" data-t="worstn">Որքան կկորցնեիր ռիսկով դրած մասից։</p><div id="mX"></div></div></div>
-<div><p class="note" id="mP"></p><p class="note"><span data-t="note">Սա հաշվարկ է, ոչ թե ներդրումային խորհուրդ կամ կանխատեսում։ Աճը ենթադրություն է, վատ ամիսը՝ ոչ թե առավելագույն կորուստ։ Հաշվի են առնված գնման և վաճառքի միջին ծախսերը, բայց ոչ շահույթի հարկը և հաստատուն վճարները, որոնք փոքր գումարի դեպքում զգալի են։ Էջը գործարք չի կատարում։</span></p></div>
+<div><p class="note" id="mP"></p><p class="note" id="lawN"></p><p class="note"><span data-t="note">Սա հաշվարկ է, ոչ թե ներդրումային խորհուրդ կամ կանխատեսում։ Աճը ենթադրություն է, վատ ամիսը՝ ոչ թե առավելագույն կորուստ։ Հաշվի են առնված գնման և վաճառքի միջին ծախսերը, բայց ոչ շահույթի հարկը և հաստատուն վճարները, որոնք փոքր գումարի դեպքում զգալի են։ Էջը գործարք չի կատարում։</span></p></div>
 </div>
 </main>
 <noscript><p style="padding:16px">Հաշվարկի համար բրաուզերում պետք է միացված լինի JavaScript-ը։</p></noscript>
 <footer class="foot">
 <details><summary data-t="how">Ինչպես է հաշվվում</summary>
 <p data-t="how1">Վատ ամիսը երեք տարբեր հաշվարկից ամենախիստն է՝ հիմնական մոդելը, 2016-ից հետո իրական ամիսների պատմությունը և առանձին բանաձևը։ Մոտ 20 ամսից 1-ում կորուստը դրանից էլ մեծ է լինում։</p>
-<p data-t="how2">Առաջարկվող գումարն այնքան է, որ վատ ամիսը չանցնի սահմանիդ 85%-ը։ Մնացածը համարվում է դրամային ավանդ Հայաստանում, որի տոկոսից հանվում է 10% հարկ։</p>
+<p data-t="how2">Առաջարկվող գումարն այնքան է, որ վատ ամիսը չանցնի սահմանիդ 85%-ը։ Մնացածը համարվում է բանկային ավանդ։</p>
+<p id="depN"></p>
+<p data-t="fxn">Փոխարժեքի տատանումը հաշվի է առնված. եթե գումարդ դոլարով չէ, կորուստը կախված է նաև նրանից, թե ինչպես է փոխվում դոլարը քո փողի նկատմամբ։</p>
 <p data-t="how3">Մեկ տարվա արդյունքը 6000 պատահական ընթացքի հաշվարկ է։ Այն ամենից շատ կախված է «Ենթադրվող աճից», իսկ ապագա աճը ոչ ոք չգիտի։</p></details>
 <details><summary data-t="priv">Գաղտնիություն</summary>
 <p data-t="priv1">Գրանցում, գովազդ և հետևող ծրագիր չկա։ Գրած թվերդ պահվում են միայն քո բրաուզերում և ոչ մի տեղ չեն ուղարկվում։ Դրանք ջնջելու համար մաքրիր այս կայքի տվյալները բրաուզերում։ Կայքը պահող ծառայությունը, ինչպես ցանկացած կայքի դեպքում, տեսնում է այցելուի IP հասցեն։</p></details>
