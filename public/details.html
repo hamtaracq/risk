@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ներդրումային ռիսկերի համակարգ</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24152b;--line:#3b2843;--ink:#fff;--mut:#c9bcd3;--rose:#ff8fa3;--dusk:#8f7aa8;--up:#7fe0b0;--dn:#ff8fa3;--gold:#e8c66a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Armenian",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:300;line-height:1.08;margin:0 0 12px}h1{font-size:clamp(30px,5.4vw,50px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-weight:600;margin:18px 0 8px}
+section{padding:36px 16px;border-top:1px solid var(--line)}.w{max-width:1240px;margin:auto}
+p{max-width:70ch;color:var(--mut)}.note,small{font-size:13px;color:var(--mut)}
+button{font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--rose);color:#1a0f1f;border-color:var(--rose)}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+input{font:16px inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:16px 0}.kp b{display:block;font-size:clamp(24px,3.4vw,34px);font-weight:300;line-height:1.1}.kp span{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav.tabs{display:flex;gap:4px;padding:10px 16px 0;max-width:1240px;margin:auto}
+nav.tabs a{color:var(--mut);text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;min-height:44px}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--rose);font-weight:600}
+nav.tabs a:focus-visible{outline:2px solid var(--rose);outline-offset:-2px}
+#vBots h2{margin-bottom:8px}#vBots .cmp td+td{white-space:normal}#vBots .cmp td,#vBots .cmp th{padding:9px 4px}#vBots section{padding:32px 16px}
+.hero{padding:22px 16px 30px}
+.cap{position:relative;margin:30px 0 34px}.cap .tr{display:flex;height:64px;background:var(--bg2);border-radius:6px;overflow:hidden}
+.cap .tr i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:600;color:#1a0f1f;overflow:hidden;white-space:nowrap}
+.cap .lm{position:absolute;top:-22px;bottom:-22px;width:0;border-left:2px solid #fff}.cap .lm span{position:absolute;top:-6px;font-size:13px;white-space:nowrap;padding:0 8px}.cap .lm.r span{right:0}
+.ord{list-style:none;margin:0;padding:0}.ord li{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.ord b{font-weight:600}.ord .sell{color:var(--rose)}.ord .buy{color:var(--up)}.ord span:last-child{text-align:end;color:var(--mut);font-size:14px}
+</style>
+<nav class="tabs" aria-label="Բաժիններ"><a href="./" id="tQ">Իմ գումարը</a><a href="#bots" id="tB">Մանրամասն</a><a href="#simulator" id="tS">Սիմուլյատոր</a></nav>
+<style>
+#vQ[hidden]{display:none}
+#vQ{max-width:1240px;margin:auto;padding:22px 16px 40px;display:grid;gap:36px 56px;align-items:start}
+@media(min-width:820px){#vQ{grid-template-columns:300px minmax(0,1fr)}.qi{position:sticky;top:20px}}
+.qi{display:grid;gap:20px}#mD summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mut);font-size:14px;text-decoration:underline}#mD .qi{position:static;padding-top:8px}.qi .f>span,.qi>label{font-size:14px;color:var(--mut)}.qi .f{display:grid;gap:8px}
+.qa{position:relative}.qa input{font:300 38px/1.1 "Noto Sans Armenian",system-ui,sans-serif;height:68px;padding:0 44px 0 14px}.qa b{position:absolute;right:16px;top:19px;font:300 26px/1.1 "Noto Sans Armenian",system-ui}
+#vQ input[aria-invalid=true]{border-color:var(--rose)}.qi .row{gap:6px}.qi .row button{padding:0 12px;font-size:14px}
+.qi input[type=range]{accent-color:var(--rose);padding:0;min-height:36px;border:0;background:none}.lk2{background:none;border:0;padding:0;color:var(--mut);text-decoration:underline;justify-self:start}
+.qo{display:grid;gap:40px}.qo h1{font-size:clamp(26px,3.7vw,42px);line-height:1.18;margin:10px 0 0;text-wrap:balance}.qo h2{font-size:20px;font-weight:600;line-height:1.3;margin:0 0 4px}.qo .note{margin:0 0 14px}
+.qs{font-size:14px;font-weight:600}.qs.ok{color:var(--up)}.qs.near{color:var(--gold)}.qs.bad{color:var(--rose)}#mW{color:var(--gold);margin:12px 0 0}
+#mK{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px}#mK b{display:block;font-weight:300;font-size:clamp(28px,3.4vw,38px);line-height:1.15;white-space:nowrap}#mK span,#mK small{display:block}#mK span{font-size:14px}
+.qb{display:flex;gap:2px;height:30px;border-radius:6px;overflow:hidden}.qb i{min-width:3px}.ql{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--mut)}.ql i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}.ql b{color:var(--ink);font-weight:600;margin-left:8px}
+.qr{display:grid;grid-template-columns:104px minmax(0,1fr) 250px;gap:16px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 8px;min-height:58px}#vQ .qr[aria-pressed=true]{background:var(--bg2);color:var(--ink)}
+.qr b{font-weight:600}.qr .n small{display:block}.qr .t{position:relative;height:26px}.qr .t i{position:absolute;top:8px;height:10px;border-radius:5px;background:var(--dusk)}.qr[aria-pressed=true] .t i{background:var(--rose)}.qr .t em{position:absolute;top:3px;width:4px;height:20px;margin-left:-2px;border-radius:2px;background:#fff}.qr .t u{position:absolute;top:-6px;bottom:-6px;border-left:1px solid var(--mut)}.qr .t u.d{border-left:2px dashed var(--up)}
+.qr .v{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:right;font-variant-numeric:tabular-nums;align-items:baseline;white-space:nowrap}
+.qk{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--mut);margin:12px 0 0}.qk i{display:inline-block;vertical-align:middle;margin-right:7px}
+.qh{display:grid;grid-template-columns:104px minmax(0,1fr) 96px;gap:14px;align-items:center;min-height:36px;font-size:14px}.qh .t{position:relative;height:12px}.qh .t i{display:block;height:12px;min-width:2px;border-radius:0 4px 4px 0;background:var(--rose)}.qh .t u{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed #fff}.qh b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px 48px}#mX .qh{grid-template-columns:150px minmax(0,1fr) 86px}
+@media(max-width:480px){nav.tabs{gap:0}nav.tabs a{padding:10px 8px;font-size:14px}.qh,#mX .qh{grid-template-columns:78px minmax(0,1fr) auto;gap:10px}.qr .v{font-size:13px;gap:4px}.qr{padding-inline:4px}.qa input{font-size:30px}}
+@media(max-width:1060px){.qr{grid-template-columns:104px minmax(0,1fr)}.qr .v{grid-column:1/-1}.qr .v small:first-child{text-align:left}.qr .v b{text-align:center}}
+</style>
+<main id="vQ">
+<div class="qi">
+<label for="mA"><span data-t="amount">Իմ գումարը</span><span class="qa"><input id="mA" inputmode="numeric" autocomplete="off" maxlength="20"><b aria-hidden="true" id="mC">֏</b></span><small id="mE" data-t="example">Սա օրինակ է, գրիր քո գումարը։</small></label>
+<div class="f"><span id="mLt" data-t="lose">Մեկ ամսում կարող եմ կորցնել</span><div class="row" id="mL" role="group" aria-labelledby="mLt"></div><small id="mLn"></small></div>
+<div class="f"><span id="mMt" data-t="where">Ինչում</span><div class="row" id="mM" role="group" aria-labelledby="mMt"></div></div>
+<details id="mD"><summary data-t="more">Լրացուցիչ կարգավորումներ</summary><div class="qi">
+<label for="mS"><span data-t="share">Որքանը՝ ռիսկով</span><span id="mSv" style="color:var(--ink);font-size:18px"></span><input id="mS" type="range" min="0" max="100" step="1"></label>
+<button type="button" class="lk2" id="mSr" hidden data-t="back">Վերադարձնել սահմանի մեջ</button>
+<div class="f"><span id="mGt" data-t="growth">Ենթադրվող աճը</span><div class="row" id="mG" role="group" aria-labelledby="mGt"></div></div>
+<label for="mR"><span data-t="rate">Ավանդի տարեկան տոկոս, մինչև հարկը</span><input id="mR" inputmode="decimal" autocomplete="off" maxlength="6"></label>
+</div></details>
+</div>
+<div class="qo">
+<div aria-live="polite"><span id="mSt" class="qs"></span><h1 id="mH"></h1><p id="mW" hidden></p></div>
+<div id="mK"></div>
+<div><h2 data-t="split">Ինչպես է բաժանվում գումարը</h2><div id="mB" style="margin-top:14px"></div></div>
+<div><h2 data-t="year">Շահույթ կամ վնաս 1 տարի հետո</h2><p class="note" data-t="yearn">Ամեն տող մի ընտրություն է, մնացած գումարն ավանդում է։ Սեղմիր տողը, որ ընտրես։</p><div id="mY"></div>
+<div class="qk"><span><i style="width:24px;height:8px;border-radius:4px;background:var(--dusk)"></i><span data-t="l1">20 դեպքից 18-ն այստեղ է</span></span><span><i style="width:4px;height:14px;background:#fff;border-radius:2px"></i><span data-t="l2">մեջտեղի արդյունք</span></span><span><i style="height:14px;border-left:2px dashed var(--up)"></i><span data-t="l3">միայն ավանդ</span></span><span><i style="height:14px;border-left:1px solid var(--mut)"></i><span data-t="l4">զրո</span></span></div></div>
+<div class="q2"><div><h2 data-t="badt">Եթե ժամանակը վատ լինի</h2><p class="note" data-t="badn">20 դեպքից 1-ում կորուստն ավելի մեծ է։ Գծիկը քո ամսական սահմանն է։</p><div id="mZ"></div></div>
+<div><h2 data-t="worst">Ամենավատ իրական շրջանները</h2><p class="note" data-t="worstn">Որքան կկորցնեիր ռիսկով դրած մասից։</p><div id="mX"></div></div></div>
+<div><p class="note" id="mP"></p><p class="note"><span data-t="note">Սա հաշվարկ է, ոչ թե ներդրումային խորհուրդ կամ կանխատեսում։ Աճը ենթադրություն է, վատ ամիսը՝ ոչ թե առավելագույն կորուստ։ Հաշվի են առնված գնման և վաճառքի միջին ծախսերը, բայց ոչ շահույթի հարկը և հաստատուն վճարները, որոնք փոքր գումարի դեպքում զգալի են։ Էջը գործարք չի կատարում։</span> <a href="#bots" style="color:var(--rose)">Եթե արդեն ունես BTC, ETH, ոսկի կամ S&amp;P 500, գրիր «Մանրամասն» բաժնում</a>։</p></div>
+</div>
+</main>
+<main id="vBots" hidden>
+<div class="hero w">
+<small id="bLive">Բեռնվում է…</small>
+<button type="button" id="lkB" class="lk">Սառեցնել ամբողջ փաթեթը 24 ժամով</button>
+<p class="note" id="lkT" style="margin-top:0"></p>
+<h1 id="bH">Ինչ անել այսօր</h1>
+<p id="bSub"></p>
+<div class="cap" id="cap" role="img"></div>
+<div class="two" style="align-items:start">
+<div><h3 style="margin-top:0">Կատարող բոտ. գործողություններ</h3><ol class="ord" id="ord"></ol><p class="note" id="ordN"></p>
+<p class="rv" id="rvO"></p>
+<ol class="stp" id="bStp" hidden aria-label="Առաջարկի վիճակը"></ol><div class="seg" id="acts"></div>
+<form id="cf" hidden></form></div>
+<div><h3 style="margin-top:0">Ինչպես փոքրացնել ռիսկը</h3><div class="seg" id="bMode"></div><p class="note" id="modeN"></p>
+<h3>Որքան կարող ես կորցնել մեկ ամսում</h3><div class="seg" id="bLim"></div><p class="note" id="limN"></p>
+<h3>Անվտանգության պահուստ</h3><div class="seg" id="bBuf"></div><p class="note" id="bufN"></p>
+<h3>Ո՞ր հաշվարկով չափել սահմանը</h3><div class="seg" id="bMet"></div><p class="note" id="metN"></p></div>
+</div>
+<details class="cst"><summary>Իմ իրական ծախսերը, հարկը և պահուստը</summary>
+<div class="ctg" id="ctB"></div>
+<p class="note">Ծախս՝ միջնորդավճարը և սփրեդը միասին։ Սկզբնական թվերը իմ ենթադրություններն են, փոխարինիր քո բորսայի և խանութի իրական պայմաններով։ Հարկը հաշվվում է շահույթից։ Քանի դեռ դրույքը կամ գնման գինը գրված չէ, հարկն անհայտ է, ոչ թե զրո։ 2026-ի <a href="https://armenian-lawyer.com/business-immigration/cryptocurrency-taxation-and-compliance-in-armenia/" target="_blank" rel="noopener" style="color:var(--rose)">իրավաբանական մի աղբյուր</a> գրում է, որ ֆիզիկական անձի սովորական կրիպտո վաճառքի հարկը 0% է, բայց կա նաև 20% նշող <a href="https://taxatlas.io/country/armenia" target="_blank" rel="noopener" style="color:var(--rose)">աղբյուր</a>։ Ճշտիր ՊԵԿ-ից։</p>
+<div class="hold">
+<label>Փոխարկում և դուրսբերում, %<input id="cX" type="number" inputmode="decimal" min="0" max="20" step="any"></label>
+<label>Հաստատուն վճար ամեն գործարքի, ֏<input id="cK" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>Անձեռնմխելի դրամական պահուստ, ֏<input id="cR" type="number" inputmode="decimal" min="0" step="any"></label>
+</div>
+<p style="margin:14px 0 6px">Ինչ կարող եմ իրականում գնել</p><div class="avl" id="avl"></div>
+</details>
+</div>
+
+<section><div class="w">
+<h2 id="rtH">Red Team բոտ</h2>
+<p>Նրա գործը մյուս բոտերին օգնելը չէ, այլ նրանց սխալը գտնելը։ Ռիսկը նորից հաշվում է աուդիտի հաշվիչով, որն ունի առանձին կոդ, առանձին գներ (Bitstamp, Yahoo Finance) և չի տեսնում հիմնական մոդելի արդյունքը։ Հետո կոռելյացիաները դարձնում է ճգնաժամային և փոխում է ենթադրությունները։ Եթե եզրակացությունը չի դիմանում, բոտը չի հաստատում այն։ «Հաստատում եմ» նշանակում է, որ հաշվարկը դիմացավ ստուգմանը, ոչ թե որ գործարքը շահավետ է։</p>
+<ul class="rt" id="rtB"></ul>
+</div></section>
+
+<style>
+.rt{list-style:none;margin:14px 0 0;padding:0}.rt li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 18px;padding:14px 0;border-top:1px solid var(--line)}.rt b{font-weight:600}.rt span{grid-column:1;font-size:14px}.rt p{grid-column:2;grid-row:1/span 2;margin:0;max-width:75ch}
+@media(max-width:600px){.rt li{grid-template-columns:minmax(0,1fr)}.rt p{grid-column:1;grid-row:auto}}
+.v-ok{color:var(--up)}.v-cond{color:#e8c66a}.v-no{color:var(--dn)}
+.rv{font-size:15px}
+.lk{display:block;margin:8px 0 14px;font-size:14px;min-height:44px}.cap .ai{border-left-style:dashed;border-color:var(--up);top:0;bottom:-40px}.cap .ai span{top:auto;bottom:-4px;color:var(--up)}.cap{margin-bottom:52px}
+.ctg{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-bottom:12px}.ctg fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 14px 12px;margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;align-items:end;min-width:0}.ctg legend{font-weight:600;padding:0 6px}.ctg p{grid-column:1/-1;margin:0;font-size:14px}.ctg input{width:100%;min-width:0;color-scheme:dark}
+.ct{width:100%;max-width:640px;border-collapse:collapse;margin-bottom:10px}.ct th{text-align:start;font-weight:600;font-size:14px;padding:4px 8px 4px 0}.ct td{padding:4px 6px 4px 0}.ct input{width:100%;min-width:0;margin:0}#exT{width:100%;margin-top:10px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:12px monospace}
+.stp{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0;padding:0;font-size:14px;color:var(--mut)}.stp[hidden]{display:none}.stp li{border-bottom:3px solid var(--line);padding:4px 0}.stp .on{color:var(--ink);border-color:var(--rose)}.stp [aria-current]{font-weight:600}
+#cf fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0;display:grid;gap:8px}#cf legend{font-weight:600;padding:0 6px}
+.fq{list-style:none;margin:8px 0 0;padding:0}.fq li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:2px 14px;padding:12px 0;border-top:1px solid var(--line)}.fq b{grid-row:1/span 2;font-size:22px;font-weight:600}.fq p{margin:0;grid-column:2;font-size:14px;color:var(--mut)}.cst{margin-top:18px}.cst .hold{align-items:end}.cst summary::after{content:"▾";margin-inline-start:8px}.cst[open] summary::after{content:"▴"}.cst summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--rose)}.avl{display:flex;flex-wrap:wrap;gap:8px 20px}
+.avl label,#cf .ck{display:flex;gap:10px;align-items:center;min-height:44px}.avl input,#cf .ck input{width:20px;height:20px;flex:none;margin:0}
+#cf{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;display:grid;gap:10px}#cf[hidden]{display:none}
+.hold{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.hold small{min-height:1.5em}
+</style>
+<section><div class="w">
+<h2 id="lnH">Ռիսկն օր օրի</h2>
+<svg id="ln" role="img" style="width:100%;max-width:760px;display:block"></svg>
+<p class="note" id="lnT" style="max-width:75ch"></p>
+</div></section>
+
+<section><div class="w">
+<h2 id="dcH">Որոշումների պատմություն</h2>
+<p id="dcE" style="max-width:75ch"></p>
+<ul class="rt" id="dcB"></ul>
+<p class="note" id="dcS" style="max-width:75ch"></p>
+</div></section>
+
+<section><div class="w">
+<h2>Քո պորտֆելը</h2>
+<p class="note" id="smp">Սա օրինակ է։ Գրիր քո իրական քանակները, և բոլոր բոտերը կվերահաշվեն։</p>
+<div class="hold">
+<label>Bitcoin, հատ<input id="hB" type="number" inputmode="decimal" min="0" step="any"><small id="hBv"></small></label>
+<label>Ethereum, հատ<input id="hE" type="number" inputmode="decimal" min="0" step="any"><small id="hEv"></small></label>
+<label>Ոսկի, գրամ<input id="hG" type="number" inputmode="decimal" min="0" step="any"><small id="hGv"></small></label>
+<label>S&amp;P 500 ֆոնդ, $<input id="hS" type="number" inputmode="decimal" min="0" step="any"><small id="hSv"></small></label>
+<label>Դրամ կամ ավանդ, ֏<input id="hD" type="number" inputmode="decimal" min="0" step="any"><small id="hDv"></small></label>
+<label>Ավանդի տարեկան տոկոս, %<input id="hR" type="number" inputmode="decimal" min="0" max="30" step="any"><small id="hRv"></small></label>
+</div>
+<p class="note" id="sav"></p>
+</div></section>
+
+<style>
+#chat{display:grid;gap:12px;margin:14px 0}.msg{max-width:72ch;white-space:pre-wrap;overflow-wrap:anywhere}.msg.u{color:var(--rose);font-weight:600}.msg.a{background:var(--bg2);border-radius:8px;padding:14px 16px}
+#ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:760px}
+</style>
+<section hidden><div class="w">
+<h2>Համակարգող բոտ. հարցրու քո պորտֆելի մասին</h2>
+<p id="coT">Պատասխանում է Claude-ը։ Թվերը նա չի հորինում. ամեն հաշվարկի համար աշխատեցնում է մյուս բոտերը և պատասխանում նրանց արդյունքներով։ Հարցերը ծախսում են քո Claude-ի սահմանաչափը։</p>
+<div class="seg" id="qs"></div>
+<div id="chat" aria-live="polite"></div>
+<form id="ask"><input id="q" aria-label="Հարց" placeholder="Օրինակ՝ ի՞նչ կլինի, եթե BTC-ն ընկնի 40%" maxlength="600" autocomplete="off"><button id="qb" type="submit">Հարցնել</button></form>
+</div></section>
+
+<style>
+.rb{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:8px 0;font-size:15px}.rb .b2{height:12px;background:var(--bg2);border-radius:3px;margin:3px 0}.rb .b2 i{display:block;height:100%;border-radius:3px}.rb b{text-align:end;font-weight:600}
+</style>
+<section><div class="w two">
+<div>
+<h2 id="gH">Պահապան բոտ</h2>
+<p id="gT"></p>
+<table class="cmp"><tbody id="gTb"></tbody></table>
+<p class="note">Առաջին չորս տողը նույն «վատ ամիսն» է տարբեր հաշվարկներով, դրամով, փոխարժեքի հետ միասին։</p>
+<h3>Որքան հաճախ է վատ ամիսն ավելի վատ լինում</h3><ul class="fq" id="gFq"></ul>
+<h3>Եթե ոչինչ չփոխես ավելի երկար</h3>
+<table class="cmp"><thead><tr><th>Պահելու ժամկետ</th><th>Վատ դեպքի կորուստ</th><th>Թեստում անցնվեց</th><th>Իրական թիվը կարող է լինել</th></tr></thead><tbody id="hzB"></tbody></table>
+<p class="note">Հիմնական մոդելով, աճի զրոյական ենթադրությամբ։ Նպատակը 5% է։ Հաշված են միայն իրար չծածկող հատվածները, 60/20/20 վերահսկիչ պորտֆելով, 2020–2026։ 6 և 12 ամսվա համար դրանք այնքան քիչ են, որ սահմանը չստուգված է։ Իրական վատ տարին կարող է ավելի ծանր լինել։</p>
+</div>
+<div>
+<h2 id="eH">Հավասարակշռող բոտ</h2>
+<p id="eT"></p>
+<div id="eB"></div>
+<p class="note"><span style="color:var(--dusk)">▮</span> փողի բաժինը &nbsp; <span style="color:var(--rose)">▮</span> վատ ամսվա կորստի բաժինը։ Թիվը՝ կորստի բաժինը։</p>
+</div>
+</div></section>
+
+<section><div class="w two">
+<div>
+<h2 id="wH">Փլուզում փնտրող բոտ</h2>
+<p id="wT"></p>
+<div class="scroll"><table class="cmp" style="font-size:14px"><thead><tr><th>Իրական ժամանակահատված</th><th>BTC</th><th>S&amp;P</th><th>Քո արդյունքը</th></tr></thead><tbody id="bWB"></tbody></table></div>
+<p class="note" id="wN"></p>
+</div>
+<div>
+<h2>Հակառակ սթրես-թեստ</h2>
+<p>Սովորական թեստը հարցնում է՝ ինչ կկորցնեմ, եթե BTC-ն ընկնի։ Այս բոտը հակառակն է անում. նշիր կորուստը, և նա կգտնի ամենահավանական ճանապարհը դեպի այն մեկ ամսում։</p>
+<div class="seg" id="rX"></div>
+<div id="rB" style="margin-top:12px"></div><p id="rT"></p>
+</div>
+</div></section>
+
+<section><div class="w two">
+<div>
+<h2 id="dH">Ավանդի մրցակից բոտ</h2>
+<p id="dT"></p>
+<div class="scroll"><table class="cmp" style="font-size:14px"><thead><tr><th>12 ամիս պահելու դեպքում</th><th>Հաղթում է ավանդին</th><th>Վնաս</th><th>Մեդիան</th></tr></thead><tbody id="dB"></tbody></table></div>
+<h3>Սպասվող աճի ենթադրությունը</h3><div class="seg" id="bG"></div>
+<p class="note" id="gN"></p>
+</div>
+<div>
+<h2 id="nH">Նպատակի բոտ</h2>
+<div class="hold" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+<label>Նպատակ, ֏<input id="nG" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>Տարիներ<input id="nY" type="number" inputmode="decimal" min="1" max="15" step="1"></label>
+<label>Ամսական ներդրում, ֏<input id="nC" type="number" inputmode="decimal" min="0" step="any"></label>
+</div>
+<div class="scroll" style="margin-top:12px"><table class="cmp" style="font-size:14px"><thead><tr><th></th><th>Հասնելու հավանականություն</th><th>Ամսական պետք է (80%-ի համար)</th></tr></thead><tbody id="nB"></tbody></table></div>
+<p class="note">Ենթադրվում է, որ բաշխումը պահվում է ամեն ամիս, ավանդը երկարաձգվում է տարին մեկ՝ մինչև մոտ 1 կետով տատանվող նոր տոկոսով, իսկ գնաճը հաշվի չի առնված։ 1 տարուց երկար հաշվարկները խիստ կախված են աճի ենթադրությունից։</p>
+</div>
+</div></section>
+
+<section><div class="w">
+<h2>Աուդիտոր բոտ. ինչն է ապացուցված, ինչը՝ ոչ</h2>
+<p>Ամեն կանոն փորձարկված է այնպիսի ամիսներով, որոնք կանոնը հաշվելիս չէր տեսել, 0.2% գործարքի ծախսով։ Աուդիտի հաշվիչն ունի առանձին կոդ և գներ, բայց այն էլ գրել է նույն Claude-ը, իսկ դրամի փոխարժեքի շարքը երկուսի համար նույնն է։ Ուստի սա արտաքին աուդիտ չէ։ Կոդն ու տվյալները արխիվում են, որպեսզի ուրիշը կարողանա ստուգել։</p>
+<style>@media(max-width:600px){#aT thead{display:none}#aT tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}#aT td{display:block;border:0;padding:2px 0!important;text-align:start;font-size:14px}#aT td:first-child{font-weight:600}#aT td:nth-child(2)::before{content:"Համեմատվող. ";color:var(--mut)}#aT td:nth-child(3)::before{content:"Եղավ. ";color:var(--mut)}}</style>
+<div class="scroll"><table class="vt" id="aT"><thead><tr><th>Պնդում</th><th>Խոստացված կամ համեմատվող</th><th>Եղավ</th><th>Եզրակացություն</th></tr></thead><tbody id="aB"></tbody></table></div>
+<h3>Կանխատեսումների մատյան</h3><p id="fwT" style="max-width:75ch"></p><p class="note" id="fwS" style="max-width:75ch;overflow-wrap:anywhere"></p>
+<h3>Ա. Վերահսկիչ պորտֆել</h3>
+<p style="max-width:75ch">60% BTC, 20% ETH, 20% ոսկի։ Սա քո պորտֆելը չէ, այլ միշտ նույն փորձնական պորտֆելը, որով կարելի է համեմատել մոդելի տարբերակները։</p>
+<div class="scroll"><table class="cmp" style="font-size:14px;max-width:640px"><thead><tr><th>Մոդել</th><th>30 օր</th><th>90 օր</th><th>180 օր</th><th>365 օր</th></tr></thead><tbody id="fwB"></tbody></table></div>
+<p class="note">Քանի անգամ է կորուստն անցել գրված սահմանը, իրար չծածկող քանի ժամանակահատվածից։ Ամսաթիվը ցույց է տալիս, թե երբ կլինի առաջին արդյունքը։</p>
+<h3>Բ. Քո պորտֆելը</h3>
+<p class="note" style="max-width:75ch">Կանխատեսումը, փաստացի արդյունքը և շեղումը դրամով։ Դրական շեղումը նշանակում է, որ կորուստը սահմանից փոքր էր։ Նոր գրառում է արվում շաբաթը մեկ կամ երբ պորտֆելդ փոխվում է, եթե էջը բաց է։</p>
+<ul class="rt" id="owB"></ul>
+<h3>Մոդելի տարբերակները</h3><p class="note" id="vrN"></p><ul class="rt" id="vrB"></ul>
+<h3>Աուդիտի ֆայլ</h3><p style="max-width:75ch">Մեկ ֆայլում են քո պորտֆելը, գները, կարգավորումները, բոլոր արդյունքները և մատյանը։ Արխիվի <code>verify_export.py</code>-ը դրանք նորից հաշվում է ուրիշ կոդով։ Ֆայլում քո գումարներն են, ուստի ուղարկիր միայն նրան, ում վստահում ես։</p>
+<button type="button" id="exB">Պահել աուդիտի ֆայլը</button> <span id="exN" class="note" aria-live="polite"></span><textarea id="exT" hidden readonly rows="6" aria-label="Աուդիտի ֆայլի տեքստը"></textarea>
+<h3>Ինչ չգիտեն այս բոտերը</h3>
+<ul style="color:var(--mut);padding-left:20px;max-width:75ch">
+<li>Ուր կգնա գինը։ Ոչ մի բոտ չի կանխատեսում ուղղությունը, սիմուլյատորի թեստերն էլ ցույց տվեցին, որ դա չի ստացվում։</li>
+<li>Բորսայի սնանկացում, գողություն, արգելք։ Դրանք «Սիմուլյատոր» բաժնի սթրես-թեստում են։</li>
+<li>Քո եկամուտը և պարտքերը։ Սահմանն ու պահուստն ընտրելիս դու պետք է դրանք հաշվի առնես։</li>
+<li>Իրական գինը վաճառքի պահին։ Էջը բորսայի կամ բանկի հետ կապված չէ և ինքը գործարք չի կատարում։</li>
+</ul>
+<p class="note">Սա հաշվարկային գործիք է, ոչ թե ֆինանսական խորհուրդ։ Տվյալներ. BTC և ETH՝ Coin Metrics և Coinbase (FRED), S&amp;P 500՝ FRED (առանց շահաբաժինների), ոսկի՝ GLD, PAXG, LBMA և Kitco, փոխարժեք՝ EDRC և ԿԲ, ավանդների միջին տոկոսը՝ 8.78% (2026-ի հունիս, theglobaleconomy.com), հարկը՝ 10%։</p>
+</div></section>
+</main>
+<main id="vSim" hidden>
+<p class="w note" id="pkS" style="margin-bottom:0"></p>
+<style>
+header{padding:28px 16px 12px}.live{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--dusk);display:inline-block;margin-right:6px}.dot.on{background:var(--up)}
+#upd{background:var(--rose);color:#1a0f1f;border-color:var(--rose);font-weight:600}
+</style>
+<header class="w">
+<small>Bitcoin · Ethereum · ոսկի · ռիսկերի և սցենարների համակարգ</small>
+<h1 id="hl">Ներդրման ճակատագիրը հազարավոր հնարավոր ապագաներում</h1>
+<div class="live"><span id="st"><span class="dot"></span>Բեռնվում է…</span><button id="upd" hidden>Թարմացնել հիմա</button></div>
+<small id="updMsg"></small>
+<div class="kp" id="kp"></div>
+</header>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.tile{border-top:3px solid var(--dusk);padding-top:10px}.tile.g{border-color:var(--up)}.tile.b{border-color:var(--dn)}
+.tile b{display:block;font-size:26px;font-weight:300}.tile span{font-size:14px}.tile p{margin:4px 0 0;font-size:13px}
+#news{padding-left:20px;color:var(--mut)}#news li{margin:6px 0}
+</style>
+<section><div class="w">
+<h2 id="riskH">Ռիսկի վահանակ</h2>
+<div class="tiles" id="tiles"></div>
+<p class="note" id="macroN"></p>
+<h3>Վերջին ռիսկային նորություններ</h3><ul id="news"></ul>
+<h3>Տվյալների որակ</h3>
+<div class="scroll"><table class="vt"><thead><tr><th>Ցուցանիշ</th><th>Արժեք</th><th>Ամսաթիվ</th><th>Աղբյուր</th><th>Ստուգում</th></tr></thead><tbody id="dq"></tbody></table></div>
+<p class="note" id="dqN"></p>
+</div></section>
+
+<style>
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:10px}
+.ctl>div>span{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:40px;padding:0 12px;font-size:14px}
+.mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+</style>
+<section><div class="w">
+<h2>Քո ներդրումը</h2>
+<p>Ընտրիր գումարը, ակտիվների բաշխումը և ժամկետը։ Համակարգը կստեղծի 4,000 հնարավոր ապագա՝ պատմական ամսական շարժերից, և կհամեմատի միանվագ գնումը ամսական բաժիններով գնման (DCA) հետ։</p>
+<div class="ctl">
+<div><span>Արժույթ</span><div class="seg" id="cur"></div></div>
+<label>Ընդհանուր գումար<input id="amt" type="number" inputmode="decimal" min="1" step="1000"></label>
+<div><span>Բաշխում</span><div class="seg" id="pre"></div></div>
+<div><span>Բաշխում, % (BTC · ETH · ոսկի)</span><div class="mix"><input id="wB" type="number" inputmode="decimal" min="0" max="100" aria-label="BTC %"><input id="wE" type="number" inputmode="decimal" min="0" max="100" aria-label="ETH %"><input id="wG" type="number" inputmode="decimal" min="0" max="100" aria-label="Ոսկի %"></div></div>
+<div><span>Ժամկետ</span><div class="seg" id="hor"></div></div>
+<div><span>DCA. գումարը բաժանել</span><div class="seg" id="dca"></div></div>
+<div><span>Որ պատմությունից սովորել</span><div class="seg" id="per"></div></div>
+<div><span>Ապագա աճը պատմականի համեմատ</span><div class="seg" id="dr"></div></div>
+<div><span>Մոդել</span><div class="seg" id="mdl"></div></div>
+<div><span>Բլոկի երկարությունը (միայն պատմական բլոկներ)</span><div class="seg" id="blk"></div></div>
+<div><span>Որ տվյալներից սովորել</span><div class="seg" id="ver"></div></div>
+<div><span>Պոչերի ծանրությունը (միայն Student-t)</span><div class="seg" id="nu"></div></div>
+<div><span>Լրացուցիչ ցնցումներ պատմությունից դուրս</span><div class="seg" id="jf"></div></div>
+<div><span>Ցնցման միջին չափը (BTC)</span><div class="seg" id="js"></div></div>
+</div>
+<h3>Դրամի փոխարժեք և պահառություն</h3>
+<div class="ctl">
+<div><span>USD/AMD փոխարժեքի ռիսկ (միայն դրամով)</span><div class="seg" id="fxm"></div></div>
+<label>Բորսայում պահվող կրիպտոյի մասը, %<input id="exS" type="number" inputmode="decimal" min="0" max="100" step="5"></label>
+<label>Բորսայի սնանկացման տարեկան հավանականություն, %<input id="exP" type="number" inputmode="decimal" min="0" max="50" step="0.5"></label>
+<label>Սնանկացումից վերադարձվող մասը ժամկետում, %<input id="exR" type="number" inputmode="decimal" min="0" max="100" step="5"></label>
+</div>
+<p class="note">Բորսայի ռիսկը մոդելավորված է առանձին, շուկայից անկախ. ամեն ամիս փոքր հավանականությամբ բորսան սնանկանում է, և դրանում պահվող կրիպտոյի մի մասը կորչում է։ 2%-ը ենթադրություն է՝ հիմնված խոշոր դեպքերի վրա (Mt.Gox 2014, Bitfinex 2016, QuadrigaCX 2019, FTX 2022, Celsius և Voyager 2022)։ Սառը դրամապանակում պահելու դեպքում գրիր 0%։</p>
+<h3>Ծախսեր և հարկեր</h3>
+<div class="ctl">
+<label>Գնման և վաճառքի ծախս, % (միջնորդավճար + սփրեդ)<input id="fee" type="number" inputmode="decimal" min="0" max="10" step="0.05"></label>
+<label>Դրամ ↔ դոլար փոխարկում, % (միայն դրամով)<input id="fx" type="number" inputmode="decimal" min="0" max="10" step="0.1"></label>
+<label>Կանխիկի տարեկան տոկոս, % (DCA-ի չներդրված մասը)<input id="cy" type="number" inputmode="decimal" min="0" max="30" step="0.5"></label>
+<label>Հարկ շահույթից, %<input id="tax" type="number" inputmode="decimal" min="0" max="50" step="1"></label>
+</div>
+<p class="note">Լռելյայն արժեքները ենթադրություններ են. 0.2% ծախսը մոտ է խոշոր բորսաների միջնորդավճարին ու սփրեդին, 0.5%-ը՝ բանկային փոխարկմանը։ Ստուգիր քո բանկի ու բորսայի թվերը։ Հարկը դրված է 0, որովհետև կրիպտոյի հարկումը կախված է քո իրավիճակից, ճշտիր հարկային խորհրդատուի հետ։ Դրամի փոխարժեքի տատանումը մոդելավորված չէ։</p>
+<p class="note" id="perNote"></p>
+</div></section>
+
+<style>
+#fan{width:100%;height:clamp(280px,44vh,420px);display:block;touch-action:pan-y}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}.cmp td,.cmp th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:end}.cmp th{font-size:13px;color:var(--mut);font-weight:600}.cmp td+td{white-space:nowrap}.cmp td:first-child,.cmp th:first-child{text-align:start;color:var(--mut)}
+.big{font-size:clamp(30px,4.6vw,46px);font-weight:300;line-height:1.1}
+</style>
+<section><div class="w">
+<h2 id="fateH">Ճակատագիր</h2>
+<div class="two">
+<div>
+<svg id="fan" aria-label="Արժեքի հավանական միջակայքը ժամանակի ընթացքում"></svg>
+<div id="fanTip" class="note" style="min-height:40px"></div>
+<small><span style="color:var(--rose)">▮</span> 90% միջակայք &nbsp; <span style="color:var(--rose);opacity:.6">▮</span> 50% միջակայք &nbsp; <span style="color:#fff">━</span> մեդիան (միանվագ) &nbsp; <span style="color:var(--up)">━</span> մեդիան (DCA) &nbsp; <span style="color:var(--dusk)">┅</span> ներդրված գումար</small>
+</div>
+<div>
+<table class="cmp"><thead><tr><th></th><th>Միանվագ</th><th>DCA</th></tr></thead><tbody id="cmp"></tbody></table>
+<div class="y26" style="background:var(--bg2);border-radius:8px;padding:14px;margin-top:14px"><b id="unc">Մոդելի անորոշություն…</b><p class="note" id="uncTxt" style="margin:6px 0 0"></p></div>
+<p class="note">Վերջնական թվերը հաշվված են գնման, վաճառքի, փոխարկման ծախսերից և հարկից հետո, իսկ գրաֆիկը ցույց է տալիս արժեքը մինչև վաճառքը։ «Վատ դեպք» = 20 ապագայից ամենավատ 1-ի սահմանը (5-րդ պերցենտիլ)։ «Լավ դեպք» = ամենալավ 1-ի սահմանը (95-րդ պերցենտիլ)։ «Միջին վատագույն 5%» = 5% ամենավատ ապագաների միջինը (CVaR)։ DCA-ի դեպքում դեռ չներդրված գումարը մնում է կանխիկ։</p>
+</div>
+</div>
+</div></section>
+
+<section><div class="w two">
+<div>
+<h2 id="hmH">Պատմական ռիսկի ցուցանիշներ</h2>
+<p class="note" style="margin-top:0">Քո բաշխմամբ պորտֆելը, եթե գնված լիներ ընտրված ժամանակահատվածի սկզբին և պահված առանց վերաբաշխման, միայն լրիվ ամիսներով։</p>
+<table class="cmp"><tbody id="hm"></tbody></table>
+<p class="note">Բանաձևեր (r՝ ամսական պարզ եկամտաբերություն, rf՝ կանխիկի ամսական տոկոս). Sharpe = (միջին(r) − rf) / ստանդարտ շեղում(r) × √12։ Սա ստանդարտ սահմանումն է, և այն ավելի բարձր է, քան CAGR/տատանողականությունը, որովհետև թվաբանական միջինը միշտ ավելի մեծ է երկրաչափականից (տարբերությունը մոտ σ²/2 է, իսկ 60% տատանողականության դեպքում դա մոտ 18 տոկոսային կետ է)։ Sortino = (միջին(r) − rf) / √միջին(min(0, r − rf)²) × √12։ CAGR = (վերջնական/սկզբնական)^(12/ամիսներ) − 1։ «Վերականգնում» նշանակում է վերադարձ նախորդ գագաթին, ոչ թե նախնական ներդրմանը։</p>
+</div>
+<div>
+<h2 id="crH">Կոռելյացիաները ըստ ռեժիմի</h2>
+<p class="note" style="margin-top:0">Ռեժիմը որոշվում է BTC-ի գնով. եթե այն ցածր է վերջին 10 ամսվա միջինից, նախորդ ամիսը համարվում է «արջային», հակառակ դեպքում՝ «ցլային»։</p>
+<div class="scroll"><table class="cmp" style="font-size:14px"><thead><tr><th></th><th>Բոլորը</th><th>Ցլային</th><th>Արջային</th></tr></thead><tbody id="cr"></tbody></table></div>
+<p class="note">Փոքր թվերը 95% վստահության միջակայքն են (Fisher-ի z)։ p-ն ցույց է տալիս, թե որքան հավանական է, որ ցլային և արջային կոռելյացիաների տարբերությունը պատահական է. 0.05-ից փոքր արժեքը նշանակում է, որ տարբերությունը իրական է։ Ռեժիմային մոդելում յուրաքանչյուր ռեժիմի միջինը և կովարիացիան «սեղմվում» են ընդհանուրի կողմը (shrinkage). կշիռը λ = n/(n+24) է, ուստի քիչ ամիսներով ռեժիմը ավելի մոտ է մնում ընդհանուր գնահատականին։</p>
+<p class="note" id="crTxt"></p>
+</div>
+</div></section>
+
+<section><div class="w two">
+<div>
+<h2 id="fxH">Դրամի փոխարժեքի ռիսկ</h2>
+<p class="note" style="margin-top:0">Դրամով ներդրողի համար արդյունքը կախված է նաև USD/AMD փոխարժեքից. եթե դրամն ամրանում է, դոլարային ակտիվի արժեքը դրամով նվազում է։</p>
+<table class="cmp"><tbody id="fxh"></tbody></table>
+<p class="note">Տվյալներ. 2016-ի հունվար – 2025-ի սեպտեմբեր՝ ամսական միջին փոխարժեքներ (EDRC, ԿԲ տվյալներով), 2025-ի հոկտեմբեր – 2026-ի նոյեմբեր՝ ամսվա վերջի փոխարժեքներ 3 նիշի ճշտությամբ (freecurrencyrates.com), 2026-ի դեկտեմբեր՝ ԿԲ փոխարժեքը դեկտեմբերի 21-ին։ Վերջին 15 ամիսը ավելի ցածր որակի է։</p>
+</div>
+<div>
+<h2>Փոխարժեքը սիմուլյացիայում</h2>
+<div id="fxs" class="note" style="font-size:15px"></div>
+</div>
+</div></section>
+
+<style>.sc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 5.6em 5.6em;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sc b{font-weight:600;text-align:end}.sc .bar{height:14px;background:var(--bg2);border-radius:3px;position:relative}.sc .bar i{position:absolute;top:0;bottom:0;border-radius:3px}.sc .bar::after{content:"";position:absolute;top:-3px;bottom:-3px;left:var(--z);border-left:1px solid #fff}
+.sc small{grid-column:1/-1;margin-top:-6px}.sh{font-size:12px;color:var(--mut);border:0}
+@media(max-width:600px){.sc{grid-template-columns:minmax(0,1fr) 4.8em 4.8em}.sc>span:first-child{grid-column:1/-1}.sh>span:nth-child(2){display:none}}</style>
+<section><div class="w">
+<h2>Սցենարներ. եթե պատմությունը կրկնվի</h2>
+<p>Վերցնում եմ իրական պատմական ամիսների հաջորդականությունը և կիրառում քո ներդրման վրա հենց հիմա։ Սա ցույց է տալիս, թե ինչ կլիներ, եթե հաջորդ ամիսները նման լինեին պատմական դրվագներից մեկին։</p>
+<div class="sc sh"><span>Սցենար</span><span>Վերջնական արժեքը (միանվագ)</span><b>Միանվագ</b><b>DCA</b></div>
+<div id="scn"></div>
+</div></section>
+
+<section><div class="w two">
+<div>
+<h2>Սթրես-թեստ. ցնցում հենց վաղը</h2>
+<p>Պատմական ամենավատ ամիսներից մեկը կիրառվում է քո ներդրման վրա ակնթարթորեն։ Կարող ես գրել նաև քո թվերը։</p>
+<small>Պատմական</small><div class="seg" id="stp"></div>
+<small style="display:block;margin-top:12px">Ենթադրական (պատմության մեջ չեղած)</small><div class="seg" id="sth"></div>
+<div class="mix" style="margin-top:14px"><label>BTC, %<input id="sB" type="number" inputmode="decimal" min="-99" max="200"></label><label>ETH, %<input id="sE" type="number" inputmode="decimal" min="-99" max="200"></label><label>Ոսկի, %<input id="sG" type="number" inputmode="decimal" min="-99" max="200"></label></div>
+</div>
+<div>
+<div class="big" id="stOut">—</div>
+<p id="stTxt"></p>
+<p class="note">Ոսկու գները ամսվա վերջի գներ են 2016-ի դեկտեմբերից։</p>
+</div>
+</div></section>
+
+<style>.vt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}.vt td,.vt th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:end}.vt td{font-variant-numeric:tabular-nums}.vt th{color:var(--mut);font-weight:600;font-size:12px;white-space:normal}.vt td:first-child,.vt th:first-child{text-align:start;white-space:normal}.vt .ok{color:var(--up)}.vt .bad{color:var(--dn)}.vt td{overflow-wrap:anywhere}#cr td{white-space:normal;padding:8px 3px}#cr small{font-size:11px}#cr td:first-child{min-width:7.5em}@media(max-width:600px){.vt{font-size:12.5px}.vt td,.vt th{padding:6px 3px}}</style>
+<section><div class="w">
+<h2>Մոդելի ստուգում. ռիսկի չափը նկարագրում է, բայց շահույթի կամ վնասի ուղղությունը գրեթե չի կանխատեսում</h2>
+<p>4,000 սիմուլյացիան նվազեցնում է միայն պատահական աղմուկը, բայց չի ստուգում ենթադրությունները։ Դրա համար ամեն տարբերակ փորձարկեցի «շարժվող սկզբով» թեստով. մոդելը սովորում է միայն տվյալ պահից առաջվա տվյալներից, կանխատեսում է հաջորդ 12 ամիսը, և հետո համեմատում եմ իրականության հետ։ Մոդելները սովորել են միայն մինչև 2026-ի մայիսի տվյալներից։</p>
+<div class="two">
+<div>
+<h3>1. Ճշգրտությունը (Brier, որքան ցածր, այնքան լավ)</h3>
+<div class="scroll"><table class="vt"><thead><tr><th>Կանխատեսման եղանակ</th><th>BTC, 12 անկախ տարի (2014–25)</th><th>BTC, 46 եռամսյակ</th><th>Խառը 60/20/20, 12 կիսամյակ</th></tr></thead><tbody>
+<tr><td>Մետաղադրամ (միշտ 50%)</td><td>0.250</td><td>0.250</td><td>0.250</td></tr>
+<tr><td>Պատմական հաճախականություն</td><td>0.256</td><td>0.246</td><td class="ok">0.205</td></tr>
+<tr><td class="bad">Student-t, պատմական աճ</td><td class="bad">0.274</td><td>0.248</td><td>0.225</td></tr>
+<tr><td>Student-t, աճի կես</td><td>0.240</td><td class="ok">0.223</td><td class="ok">0.206</td></tr>
+<tr><td><b>Student-t, աճի քառորդ (լռելյայն)</b></td><td>0.235</td><td>0.228</td><td>0.214</td></tr>
+<tr><td>Student-t, զրո աճ</td><td>0.250</td><td>0.251</td><td>0.233</td></tr>
+<tr><td>Ռեժիմային, աճի քառորդ</td><td>0.242</td><td>0.233</td><td>0.214</td></tr>
+<tr><td>Բլոկներ 12 ամիս, աճի քառորդ</td><td class="ok">0.226</td><td>0.238</td><td>0.249</td></tr>
+</tbody></table></div>
+<p class="note"><b style="color:var(--ink)">Վիճակագրական անորոշություն.</b> Լռելյայն մոդելի առավելությունը մետաղադրամի նկատմամբ (Brier skill score) և դրա 95% միջակայքը (bootstrap, 4,000 կրկնություն). BTC տարեկան՝ +7% [−18%, +30%], BTC եռամսյակային՝ +10% [−8%, +25%], խառը՝ +15% [−18%, +45%]։ Բոլոր միջակայքերը ներառում են զրոն, ուստի առավելությունը վիճակագրորեն ապացուցված չէ։</p>
+<p class="note"><b style="color:var(--ink)">Ինչ է սա նշանակում.</b> Լավագույն տարբերակներն ընդամենը մոտ 10%-ով են ավելի ճշգրիտ, քան մետաղադրամը, իսկ խառը պորտֆելի համար ոչինչ չեն ավելացնում պարզ պատմական հաճախականության համեմատ։ Այսինքն՝ ոչ մի մոդել չգիտի, թե հաջորդ 12 ամսում շահույթ կլինի, թե վնաս։ Համակարգի արժեքը ռիսկի չափը ցույց տալն է, ոչ թե ուղղությունը կանխատեսելը։ Պատմական աճով տարբերակը բոլոր թեստերում վատագույններից է։ Աճի կեսը և քառորդը իրարից վիճակագրորեն չեն տարբերվում. անկախ թեստերը 12-ն են, և 0.02-ից փոքր տարբերությունները աղմուկ են։ Լռելյայն ընտրված է քառորդը, որովհետև այն ավելի զգուշավոր է։</p>
+<p class="note"><b style="color:var(--ink)">Ինչը չօգնեց.</b> ռեժիմային մոդելը, 12 ամսանոց բլոկները և ν-ի փոփոխությունը (ν=4 կամ տվյալներից) կանխատեսումը չբարելավեցին։ Դրանք մնում են որպես այլընտրանքային ենթադրություններ «Մոդելի անորոշություն» բաժնում։ 90% միջակայքը թեստերում ներառել է իրական արդյունքների 92–100%-ը, իսկ պատմական աճով տարբերակինը՝ ընդամենը 75–87%-ը։</p>
+</div>
+<div>
+<h3>Անկախ վերահաշվարկ</h3>
+<p class="note">Սիմուլյացիան նորից գրեցի Python-ով՝ այլ պատահական թվերի գեներատորով և 40,000 ապագայով, ու համեմատեցի այս էջի հետ 7 կարգավորումով (BTC և խառը պորտֆել, դոլար և դրամ, ծախսերով և առանց, բորսայի ռիսկով և առանց, 1 և 5 տարի)։ Վնասի հավանականությունները համընկնում են ±1.6 տոկոսային կետի, իսկ մեդիանները՝ ±2%-ի սահմաններում, ինչը սպասելի է 4,000 ապագայի պատահական սխալի համար։ Պատմական ցուցանիշները (CAGR, Sharpe, Sortino, անկում, վերականգնում) համընկնում են ճշգրիտ։ Այս ստուգման ընթացքում գտնվեց և ուղղվեց իրական սխալ. բորսայի սնանկացման կորուստը սիմուլյացիայում զրո էր ստացվում։ Python սկրիպտը ZIP արխիվում է (validation/verify_engine.py)։</p>
+<h3>2. Ցնցումների կալիբրացիա. BTC-ի վատ ամիսների հաճախականությունը</h3>
+<div class="scroll"><table class="vt"><thead><tr><th></th><th>≤ −20%</th><th>≤ −30%</th><th>≤ −40%</th></tr></thead><tbody>
+<tr><td>Պատմություն 2019–2026 (96 ամիս)</td><td>6.3%</td><td>2.1%</td><td>0%</td></tr>
+<tr><td>Պատմություն 2011–2015 (չօգտագործված)</td><td>—</td><td>9.2%</td><td>0%</td></tr>
+<tr><td class="ok">Մոդել, ν=4, առանց ցնցումների</td><td class="ok">6.9%</td><td class="ok">2.2%</td><td class="ok">0.8%</td></tr>
+<tr><td class="bad">Մոդել + ցնցում 2 տարին մեկ, −35%</td><td class="bad">10.0%</td><td class="bad">4.7%</td><td class="bad">2.3%</td></tr>
+</tbody></table></div>
+<p class="note">2016-ից օրական տվյալներում եղել է 20 փլուզում (30 օրվա ընթացքում −25%-ից ավելի), այսինքն՝ տարեկան 1.9 անգամ, միջինը −34%։ ETH-ն 20-ից 16-ում նույնպես ընկել է, մեդիանը BTC-ի անկման 1.17 անգամն է։ Ոսկին այդ ամիսներին միջինը չի փոխվել (+0.3%)։ Այս փլուզումներն արդեն ներառված են այն պատմական ամիսներում, որոնցից սովորում է մոդելը։ Դրա համար լրացուցիչ ցնցումները դրանք կրկնակի են հաշվում, ինչը երևում է աղյուսակից. ցնցումներով մոդելը −30% ամիսներ տալիս է 2 անգամ ավելի հաճախ, քան պատմությունը։ Այդ պատճառով ցնցումների շերտը լռելյայն անջատված է և մնում է որպես «պատմությունից դուրս» ռիսկի սթրես-թեստ։</p>
+</div>
+</div>
+</div></section>
+
+<style>.hs{width:100%;border-collapse:collapse;font-size:14px}.hs td,.hs th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:end}.hs th{color:var(--mut);font-weight:600;font-size:13px}.hs td:first-child,.hs th:first-child{text-align:start}</style>
+<section><div class="w two">
+<div>
+<h2>Թարմացումների պատմություն</h2>
+<div class="scroll"><table class="hs"><thead><tr><th>Օր</th><th>BTC</th><th>ETH</th><th>Ոսկի</th><th>$ / ֏</th></tr></thead><tbody id="hist"><tr><td colspan="5">Դեռ չկա</td></tr></tbody></table></div>
+</div>
+<div>
+<h2>Ինչպես է աշխատում</h2>
+<p><b style="color:var(--ink)">Երեք մոդել.</b> «Ռեժիմային» մոդելը ունի երկու վիճակ՝ ցլային և արջային, յուրաքանչյուրն իր միջինով, տատանողականությամբ և կոռելյացիաներով։ Այն սկսում է ներկայիս վիճակից, իսկ վիճակների փոփոխությունները տեղի են ունենում պատմական հաճախականությամբ։ «Պատմական բլոկները» պատահականորեն շարում են իրական 3–24 ամսանոց հատվածներ, ուստի կրկնում են միայն այն, ինչ արդեն եղել է։ «Ծանր պոչերը» (Student-t) ստեղծում են նոր ամիսներ, որոնց միջինն ու տատանումը նույնն են, բայց ծայրահեղ ամիսները շատ ավելի հաճախ են լինում, քան նորմալ բաշխման դեպքում, և երեք ակտիվը փլվում են միասին։ Պոչի պարամետրը (ν) գնահատվում է BTC-ի ամսական տվյալների սրությունից (kurtosis)։</p>
+<p><b style="color:var(--ink)">Արտակարգ ցնցումներ.</b> առանձին շերտ է, որը պատահական ամսին ավելացնում է ցատկ՝ ընտրված հաճախականությամբ և չափով։ Այն կարող է ավելացնել ռիսկ, որը պատմության մեջ դեռ չի եղել։ Պատմական բլոկների հետ միասին որոշ ցնցումներ կրկնակի են հաշվվում, ուստի արդյունքը զգուշավոր է։ Սթրես-թեստում կան նաև ենթադրական սցենարներ (քվանտային վտանգ, արգելք, USDT-ի փլուզում, բորսայի սնանկացում)։</p>
+<p><b style="color:var(--ink)">Կայունություն.</b> 4,000 ապագա, նույն կարգավորումները միշտ տալիս են նույն թվերը։ Հավանականությունների պատահական սխալը մոտ ±1.5 տոկոսային կետ է։ Ենթադրությունների ազդեցությունը շատ ավելի մեծ է, և այն ցույց է տրված «Մոդելի անորոշություն» բաժնում։</p>
+<p><b style="color:var(--ink)">Ինչը հաշվի չի առնում.</b> դրամի փոխարժեքի տատանումները (միայն փոխարկման ծախսն է հաշվարկվում) և բորսայի սնանկացումը սիմուլյացիայում (այն կա միայն սթրես-թեստում)։ Միջնորդավճարները, սփրեդը, կանխիկի տոկոսը և հարկը հաշվարկվում են քո մուտքագրած արժեքներով։ Պատմությունը չի երաշխավորում ապագան. 2016–2017-ի պայթյունավոր աճը հավանաբար չի կրկնվի, դրա համար լռելյայն վերցված է պատմական աճի քառորդը։</p>
+<p><b style="color:var(--ink)">Թարմացում.</b> Գները, դրամի փոխարժեքը և VIX-ը թարմանում են օրական երկու անգամ։ Fed-ի, գնաճի, նավթի, ETF հոսքի և realized price-ի համար անվճար ավտոմատ աղբյուր չկա. դրանք 2026 թ. դեկտեմբերի 21-ի տվյալներ են և այստեղ չեն թարմանում։</p>
+<p class="note">Սա ֆինանսական խորհուրդ չէ։ Պատմական տվյալներ՝ Coin Metrics և Coinbase/FRED (BTC, ETH), GLD, PAXG, LBMA, Kitco (ոսկի 2016-ի դեկտեմբերից), datahub.io (ավելի վաղ ամիսներ)։ 2026-ի դեկտեմբերի 22-ին ուղղվել է երկու սխալ. ոսկու շարքը ամսական միջիններ էր և ոսկու ռիսկը թերագնահատում էր մոտ քառորդով, իսկ ETH-ի 2026-ի մայիս–հուլիսի գները 5–6%-ով բարձր էին։ Bitcoin-ի ռեկորդը՝ $126,080 (հոկտ. 2025)։</p>
+</div>
+</div></section>
+
+</main>
+<script src="store.js"></script>
+<script src="details-1.js"></script>
+<script src="details-2.js"></script>
+</body>
+</html>

@@ -39,3 +39,5 @@ summary:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offs
 html:not([data-ready]) .qo>*+*{visibility:hidden}
 #lang,#cur{font:14px inherit;font-family:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 14px;}#lang{margin-left:auto}#lang:focus-visible,#cur:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 .top{align-items:center}:lang(zh-Hans) body{font-family:"Noto Sans Armenian","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+nav.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:10px 16px 0;max-width:1240px;margin:auto}nav.tabs a{color:var(--mut);text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;min-height:44px}nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--rose);font-weight:600}
+@media(max-width:480px){nav.tabs{gap:0}nav.tabs a{padding:10px 8px;font-size:14px}}
