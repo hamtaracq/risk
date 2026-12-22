@@ -1,5 +1,6 @@
 @font-face{font-family:"Noto Sans Armenian";src:url(noto-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0-24F,U+2000-22FF}
 @font-face{font-family:"Noto Sans Armenian";src:url(noto-armenian.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+530-58F,U+FB13-FB17}
+@font-face{font-family:"Noto Sans Armenian";src:url(noto-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+400-45F,U+490-491,U+2116}
 :root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24152b;--line:#3b2843;--ink:#fff;--mut:#c9bcd3;--rose:#ff8fa3;--dusk:#8f7aa8;--up:#7fe0b0;--dn:#ff8fa3;--gold:#e8c66a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Armenian",system-ui,sans-serif;overflow-x:clip}
@@ -36,3 +37,5 @@ label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
 .foot{border-top:1px solid var(--line);max-width:1240px;margin:auto;padding:20px 16px 48px}.foot details{border-bottom:1px solid var(--line)}.foot summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600}.foot p{margin:0 0 14px;font-size:15px}
 summary:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 html:not([data-ready]) .qo>*+*{visibility:hidden}
+#lang{font:14px inherit;font-family:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 14px;margin-left:auto}#lang:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.top{align-items:center}:lang(zh-Hans) body{font-family:"Noto Sans Armenian","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}

@@ -15,40 +15,40 @@
 <script src="app.js" defer></script>
 </head>
 <body>
-<header class="top"><b>Որքա՞նը դնել ռիսկով</b><span>Գումարդ մնում է քո բրաուզերում</span></header>
+<header class="top"><b data-t="title">Որքա՞նը դնել ռիսկով</b><span data-t="local">Գումարդ մնում է քո բրաուզերում</span><select id="lang" aria-label="Լեզու"><option value="hy" lang="hy">Հայերեն</option><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option><option value="zh" lang="zh-Hans">中文</option></select></header>
 <main id="vQ" tabindex="-1">
 <div class="qi">
-<label for="mA">Իմ գումարը<span class="qa"><input id="mA" inputmode="numeric" autocomplete="off" maxlength="20"><b aria-hidden="true">֏</b></span><small id="mE">Սա օրինակ է, գրիր քո գումարը։</small></label>
-<div class="f"><span id="mLt">Մեկ ամսում կարող եմ կորցնել</span><div class="row" id="mL" role="group" aria-labelledby="mLt"></div><small id="mLn"></small></div>
-<div class="f"><span id="mMt">Ինչում</span><div class="row" id="mM" role="group" aria-labelledby="mMt"></div></div>
-<details id="mD"><summary>Լրացուցիչ կարգավորումներ</summary><div class="qi">
-<label for="mS">Որքանը՝ ռիսկով<span id="mSv" style="color:var(--ink);font-size:18px"></span><input id="mS" type="range" min="0" max="100" step="1"></label>
-<button type="button" class="lk2" id="mSr" hidden>Վերադարձնել սահմանի մեջ</button>
-<div class="f"><span id="mGt">Ենթադրվող աճը</span><div class="row" id="mG" role="group" aria-labelledby="mGt"></div></div>
-<label for="mR">Ավանդի տարեկան տոկոս, մինչև հարկը<input id="mR" inputmode="decimal" autocomplete="off" maxlength="6"></label>
+<label for="mA"><span data-t="amount">Իմ գումարը</span><span class="qa"><input id="mA" inputmode="numeric" autocomplete="off" maxlength="20"><b aria-hidden="true">֏</b></span><small id="mE" data-t="example">Սա օրինակ է, գրիր քո գումարը։</small></label>
+<div class="f"><span id="mLt" data-t="lose">Մեկ ամսում կարող եմ կորցնել</span><div class="row" id="mL" role="group" aria-labelledby="mLt"></div><small id="mLn"></small></div>
+<div class="f"><span id="mMt" data-t="where">Ինչում</span><div class="row" id="mM" role="group" aria-labelledby="mMt"></div></div>
+<details id="mD"><summary data-t="more">Լրացուցիչ կարգավորումներ</summary><div class="qi">
+<label for="mS"><span data-t="share">Որքանը՝ ռիսկով</span><span id="mSv" style="color:var(--ink);font-size:18px"></span><input id="mS" type="range" min="0" max="100" step="1"></label>
+<button type="button" class="lk2" id="mSr" hidden data-t="back">Վերադարձնել սահմանի մեջ</button>
+<div class="f"><span id="mGt" data-t="growth">Ենթադրվող աճը</span><div class="row" id="mG" role="group" aria-labelledby="mGt"></div></div>
+<label for="mR"><span data-t="rate">Ավանդի տարեկան տոկոս, մինչև հարկը</span><input id="mR" inputmode="decimal" autocomplete="off" maxlength="6"></label>
 </div></details>
 </div>
 <div class="qo">
 <div aria-live="polite"><span id="mSt" class="qs"></span><h1 id="mH"></h1><p id="mW" hidden></p></div>
 <div id="mK"></div>
-<div><h2>Ինչպես է բաժանվում գումարը</h2><div id="mB" style="margin-top:14px"></div></div>
-<div><h2>Շահույթ կամ վնաս 1 տարի հետո</h2><p class="note">Ամեն տող մի ընտրություն է, մնացած գումարն ավանդում է։ Սեղմիր տողը, որ ընտրես։</p><div id="mY"></div>
-<div class="qk"><span><i style="width:24px;height:8px;border-radius:4px;background:var(--dusk)"></i>20 դեպքից 18-ն այստեղ է</span><span><i style="width:4px;height:14px;background:#fff;border-radius:2px"></i>մեջտեղի արդյունք</span><span><i style="height:14px;border-left:2px dashed var(--up)"></i>միայն ավանդ</span><span><i style="height:14px;border-left:1px solid var(--mut)"></i>զրո</span></div></div>
-<div class="q2"><div><h2>Եթե ժամանակը վատ լինի</h2><p class="note">20 դեպքից 1-ում կորուստն ավելի մեծ է։ Գծիկը քո ամսական սահմանն է։</p><div id="mZ"></div></div>
-<div><h2>Ամենավատ իրական շրջանները</h2><p class="note">Որքան կկորցնեիր ռիսկով դրած մասից։</p><div id="mX"></div></div></div>
-<div><p class="note" id="mP"></p><p class="note">Սա հաշվարկ է, ոչ թե ներդրումային խորհուրդ կամ կանխատեսում։ Աճը ենթադրություն է, վատ ամիսը՝ ոչ թե առավելագույն կորուստ։ Հաշվի են առնված գնման և վաճառքի միջին ծախսերը, բայց ոչ շահույթի հարկը և հաստատուն վճարները, որոնք փոքր գումարի դեպքում զգալի են։ Էջը գործարք չի կատարում։</p></div>
+<div><h2 data-t="split">Ինչպես է բաժանվում գումարը</h2><div id="mB" style="margin-top:14px"></div></div>
+<div><h2 data-t="year">Շահույթ կամ վնաս 1 տարի հետո</h2><p class="note" data-t="yearn">Ամեն տող մի ընտրություն է, մնացած գումարն ավանդում է։ Սեղմիր տողը, որ ընտրես։</p><div id="mY"></div>
+<div class="qk"><span><i style="width:24px;height:8px;border-radius:4px;background:var(--dusk)"></i><span data-t="l1">20 դեպքից 18-ն այստեղ է</span></span><span><i style="width:4px;height:14px;background:#fff;border-radius:2px"></i><span data-t="l2">մեջտեղի արդյունք</span></span><span><i style="height:14px;border-left:2px dashed var(--up)"></i><span data-t="l3">միայն ավանդ</span></span><span><i style="height:14px;border-left:1px solid var(--mut)"></i><span data-t="l4">զրո</span></span></div></div>
+<div class="q2"><div><h2 data-t="badt">Եթե ժամանակը վատ լինի</h2><p class="note" data-t="badn">20 դեպքից 1-ում կորուստն ավելի մեծ է։ Գծիկը քո ամսական սահմանն է։</p><div id="mZ"></div></div>
+<div><h2 data-t="worst">Ամենավատ իրական շրջանները</h2><p class="note" data-t="worstn">Որքան կկորցնեիր ռիսկով դրած մասից։</p><div id="mX"></div></div></div>
+<div><p class="note" id="mP"></p><p class="note"><span data-t="note">Սա հաշվարկ է, ոչ թե ներդրումային խորհուրդ կամ կանխատեսում։ Աճը ենթադրություն է, վատ ամիսը՝ ոչ թե առավելագույն կորուստ։ Հաշվի են առնված գնման և վաճառքի միջին ծախսերը, բայց ոչ շահույթի հարկը և հաստատուն վճարները, որոնք փոքր գումարի դեպքում զգալի են։ Էջը գործարք չի կատարում։</span></p></div>
 </div>
 </main>
 <noscript><p style="padding:16px">Հաշվարկի համար բրաուզերում պետք է միացված լինի JavaScript-ը։</p></noscript>
 <footer class="foot">
-<details><summary>Ինչպես է հաշվվում</summary>
-<p>Վատ ամիսը երեք տարբեր հաշվարկից ամենախիստն է՝ հիմնական մոդելը, 2016-ից հետո իրական ամիսների պատմությունը և առանձին բանաձևը։ Մոտ 20 ամսից 1-ում կորուստը դրանից էլ մեծ է լինում։</p>
-<p>Առաջարկվող գումարն այնքան է, որ վատ ամիսը չանցնի սահմանիդ 85%-ը։ Մնացածը համարվում է դրամային ավանդ, որի տոկոսից հանվում է 10% հարկ։</p>
-<p>Մեկ տարվա արդյունքը 6000 պատահական ընթացքի հաշվարկ է։ Այն ամենից շատ կախված է «Ենթադրվող աճից», իսկ ապագա աճը ոչ ոք չգիտի։</p></details>
-<details><summary>Գաղտնիություն</summary>
-<p>Գրանցում, գովազդ և հետևող ծրագիր չկա։ Գրած թվերդ պահվում են միայն քո բրաուզերում և ոչ մի տեղ չեն ուղարկվում։ Դրանք ջնջելու համար մաքրիր այս կայքի տվյալները բրաուզերում։ Կայքը պահող ծառայությունը, ինչպես ցանկացած կայքի դեպքում, տեսնում է այցելուի IP հասցեն։</p></details>
-<details><summary>Ինչ չի անում այս կայքը</summary>
-<p>Սա ուսուցողական հաշվիչ է, ոչ թե ներդրումային խորհրդատվություն, առաջարկ կամ խոստում։ Այն չգիտի քո պարտքերը, եկամուտը և նպատակները, գործարք չի կատարում և փող չի ընդունում։ Որոշումը և դրա հետևանքը քոնն են, անհրաժեշտության դեպքում խոսիր լիցենզավորված մասնագետի հետ։</p></details>
+<details><summary data-t="how">Ինչպես է հաշվվում</summary>
+<p data-t="how1">Վատ ամիսը երեք տարբեր հաշվարկից ամենախիստն է՝ հիմնական մոդելը, 2016-ից հետո իրական ամիսների պատմությունը և առանձին բանաձևը։ Մոտ 20 ամսից 1-ում կորուստը դրանից էլ մեծ է լինում։</p>
+<p data-t="how2">Առաջարկվող գումարն այնքան է, որ վատ ամիսը չանցնի սահմանիդ 85%-ը։ Մնացածը համարվում է դրամային ավանդ Հայաստանում, որի տոկոսից հանվում է 10% հարկ։</p>
+<p data-t="how3">Մեկ տարվա արդյունքը 6000 պատահական ընթացքի հաշվարկ է։ Այն ամենից շատ կախված է «Ենթադրվող աճից», իսկ ապագա աճը ոչ ոք չգիտի։</p></details>
+<details><summary data-t="priv">Գաղտնիություն</summary>
+<p data-t="priv1">Գրանցում, գովազդ և հետևող ծրագիր չկա։ Գրած թվերդ պահվում են միայն քո բրաուզերում և ոչ մի տեղ չեն ուղարկվում։ Դրանք ջնջելու համար մաքրիր այս կայքի տվյալները բրաուզերում։ Կայքը պահող ծառայությունը, ինչպես ցանկացած կայքի դեպքում, տեսնում է այցելուի IP հասցեն։</p></details>
+<details><summary data-t="not">Ինչ չի անում այս կայքը</summary>
+<p data-t="not1">Սա ուսուցողական հաշվիչ է, ոչ թե ներդրումային խորհրդատվություն, առաջարկ կամ խոստում։ Այն չգիտի քո պարտքերը, եկամուտը և նպատակները, գործարք չի կատարում և փող չի ընդունում։ Որոշումը և դրա հետևանքը քոնն են, անհրաժեշտության դեպքում խոսիր լիցենզավորված մասնագետի հետ։</p></details>
 </footer>
 </body>
 </html>
